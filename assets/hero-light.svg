@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 286" width="960" height="286" role="img" aria-label="KRONVEX MCP Banner">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="mcpHeroLBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF4FB"/>
+    </linearGradient>
+    <radialGradient id="mcpHeroLGlowL" cx="15%" cy="46%" r="40%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mcpHeroLGlowR" cx="85%" cy="32%" r="38%">
+      <stop offset="0%" stop-color="#22E53A" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#22E53A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mcpHeroLRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="48%" stop-color="#22E53A"/>
+      <stop offset="82%" stop-color="#FFE024"/>
+      <stop offset="100%" stop-color="#FF2E4C"/>
+    </linearGradient>
+    <linearGradient id="mcpHeroLWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="62%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="mcpHeroLScan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#00D4FF" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#22E53A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFE024" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mcpHeroLGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#CBD5E1" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+    <clipPath id="mcpHeroLClip">
+      <rect x="0.5" y="0.5" width="959" height="285" rx="16"/>
+    </clipPath>
+    <clipPath id="mcpHeroLScanClip">
+      <rect x="224" y="143" width="520" height="3.2" rx="1.6"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#mcpHeroLClip)">
+    <rect x="0" y="0" width="960" height="286" fill="url(#mcpHeroLBg)"/>
+    <rect x="0" y="0" width="960" height="286" fill="url(#mcpHeroLGrid)"/>
+    <rect x="0" y="0" width="960" height="286" fill="url(#mcpHeroLGlowL)"/>
+    <rect x="0" y="0" width="960" height="286" fill="url(#mcpHeroLGlowR)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="959" height="285" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Corner registration brackets -->
+  <path d="M 14 24 L 14 14 L 24 14 M 936 14 L 946 14 L 946 24 M 14 262 L 14 272 L 24 272 M 936 272 L 946 272 L 946 262" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-opacity="0.75" stroke-linecap="round"/>
+
+  <!-- Top telemetry header -->
+  <circle cx="34" cy="30" r="3.8" fill="#059669">
+    <animate attributeName="opacity" values="1;0.28;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="46" y="34" fill="#059669" font-size="10" font-weight="800" class="mono">LIVE · MCP.KRONVEX.ORG/MCP</text>
+  <text x="480" y="34" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700" class="mono">KRONVEX  //  CODE-MODE MODEL CONTEXT PROTOCOL SERVER</text>
+  <text x="926" y="34" text-anchor="end" fill="#334155" font-size="10" font-weight="700" class="mono">GITHUB.COM/KRONVEX/KRONVEX-MCP</text>
+  <line x1="28" y1="47" x2="932" y2="47" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Authentic Cyber-Owl Hex-Core Emblem -->
+  
+  <g transform="translate(122, 134)">
+    <!-- Outer dashed tactical orbit -->
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="40s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Counter-rotating brand spectrum ring -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="22s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="50" fill="none" stroke="url(#mcpHeroLRing)" stroke-width="2" stroke-dasharray="56 16 26 16"/>
+      <circle cx="50" cy="0" r="3.4" fill="#00D4FF"/>
+      <circle cx="-50" cy="0" r="3" fill="#FFE024"/>
+      <circle cx="0" cy="-50" r="2.8" fill="#22E53A"/>
+    </g>
+    <!-- Hexagonal armored shield -->
+    <polygon points="0,-42 36.4,-21 36.4,21 0,42 -36.4,21 -36.4,-21" fill="#0B1220" stroke="url(#mcpHeroLRing)" stroke-width="2.2"/>
+    <polygon points="0,-36 31.2,-18 31.2,18 0,36 -31.2,18 -31.2,-18" fill="none" stroke="#00D4FF" stroke-opacity="0.28" stroke-width="1"/>
+    <!-- Owl ear tufts -->
+    <polygon points="-24,-22 -11,-26 -17,-14" fill="#00D4FF"/>
+    <polygon points="24,-22 11,-26 17,-14" fill="#00D4FF"/>
+    <!-- Cyber-Owl facial armor V-brow -->
+    <path d="M -25,-12 L -7,-6 L 0,-11 L 7,-6 L 25,-12 L 21,6 L 0,25 L -21,6 Z" fill="#0F1C33" stroke="#188AFF" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Neon Green Diamond Owl Eyes -->
+    <polygon points="-14,-4 -8,-8 -2,-4 -8,1" fill="#22E53A">
+      <animate attributeName="opacity" values="1;0.72;1" dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+    <circle cx="-8" cy="-3.5" r="1.6" fill="#07150E"/>
+    <circle cx="-9" cy="-4.5" r="0.8" fill="#FFFFFF"/>
+    <polygon points="14,-4 8,-8 2,-4 8,1" fill="#22E53A">
+      <animate attributeName="opacity" values="1;0.72;1" dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+    <circle cx="8" cy="-3.5" r="1.6" fill="#07150E"/>
+    <circle cx="7" cy="-4.5" r="0.8" fill="#FFFFFF"/>
+    <!-- Solar Gold Geometric Beak -->
+    <polygon points="-5,3 5,3 0,12" fill="#FFE024"/>
+    <polygon points="-3,3 3,3 0,8" fill="#FFAC12"/>
+    <!-- Ruby Energy Core -->
+    <polygon points="0,15 5,20 0,25 -5,20" fill="#FF2E4C">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2.2s" repeatCount="indefinite"/>
+    </polygon>
+    <!-- Subtle inner core pulse -->
+    <circle cx="0" cy="0" r="16" fill="#00D4FF" fill-opacity="0.06">
+      <animate attributeName="r" values="14;24;14" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.1;0.01;0.1" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Category badges -->
+  <rect x="224" y="64" width="186" height="22" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.8" stroke-opacity="0.55"/>
+  <text x="317" y="78.5" text-anchor="middle" fill="#0369A1" font-size="9.5" font-weight="800" class="mono">98.4% TOKEN REDUCTION</text>
+
+  <rect x="420" y="64" width="186" height="22" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="0.8" stroke-opacity="0.55"/>
+  <text x="513" y="78.5" text-anchor="middle" fill="#B45309" font-size="9.5" font-weight="800" class="mono">NEXUSMCP AUDIT 100/100</text>
+
+  <!-- Main Wordmark -->
+  <text x="224" y="131" fill="url(#mcpHeroLWord)" font-size="40" font-weight="900" letter-spacing="4" class="sans">KRONVEX MCP</text>
+
+  <!-- Animated signal bar -->
+  <rect x="224" y="143" width="520" height="3.2" rx="1.6" fill="#CBD5E1"/>
+  <g clip-path="url(#mcpHeroLScanClip)">
+    <rect x="84" y="143" width="160" height="3.2" fill="url(#mcpHeroLScan)">
+      <animate attributeName="x" values="84;744;84" dur="4.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="224" y="172" fill="#0F172A" font-size="14.2" font-weight="700" class="sans">Official Code-Mode MCP server collapsing platform discovery into ~650 tokens.</text>
+  <text x="224" y="193" fill="#334155" font-size="13" font-weight="500" class="sans">Zero-dependency local stdio + global Streamable HTTP with 4-layer sandboxed security.</text>
+
+  <!-- Bottom 3 telemetry pillar cards -->
+
+  <rect x="28" y="218" width="290" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="28" y="226" width="3.5" height="32" rx="1.75" fill="#0284C7"/>
+  <circle cx="47" cy="236" r="3" fill="#0284C7">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="58" y="240" fill="#0F172A" font-size="10.5" font-weight="800" class="mono">01 // CODE MODE (~650 TOK)</text>
+  <text x="47" y="256" fill="#64748B" font-size="10" font-weight="500" class="sans">2 read-only tools vs ~42k traditional schema bloat</text>
+
+  <rect x="335" y="218" width="290" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="335" y="226" width="3.5" height="32" rx="1.75" fill="#059669"/>
+  <circle cx="354" cy="236" r="3" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="365" y="240" fill="#0F172A" font-size="10.5" font-weight="800" class="mono">02 // 4-LAYER SECURITY</text>
+  <text x="354" y="256" fill="#64748B" font-size="10" font-weight="500" class="sans">node:vm Sandbox, UUID Boundaries &amp; SSRF Guard</text>
+
+  <rect x="642" y="218" width="290" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="642" y="226" width="3.5" height="32" rx="1.75" fill="#D97706"/>
+  <circle cx="661" cy="236" r="3" fill="#D97706">
+    <animate attributeName="opacity" values="1;0.35;1" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="672" y="240" fill="#0F172A" font-size="10.5" font-weight="800" class="mono">03 // DUAL-ERA MCP</text>
+  <text x="661" y="256" fill="#64748B" font-size="10" font-weight="500" class="sans">2025-03-26 &amp; 2026-07-28 server/discover · 0 Deps</text>
+</svg>

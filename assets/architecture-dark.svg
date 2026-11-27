@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" width="960" height="368" role="img" aria-label="KRONVEX MCP Code-Mode Token Savings and 4-Layer Security Blueprint">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="mcpArchdarkBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0C1425"/>
+    </linearGradient>
+    <linearGradient id="mcpArchdarkSec" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="35%" stop-color="#22E53A"/>
+      <stop offset="70%" stop-color="#FFE024"/>
+      <stop offset="100%" stop-color="#FF2E4C"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="367" rx="16" fill="url(#mcpArchdarkBg)" stroke="#1E2E4A" stroke-width="1"/>
+
+  <circle cx="34" cy="28" r="3.6" fill="#22E53A">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="46" y="32" fill="#F8FAFC" font-size="11.5" font-weight="800" class="mono">NEXUSMCP CODE-MODE ARCHITECTURE // 98.4% TOKEN REDUCTION &amp; 4-LAYER SECURITY</text>
+  <rect x="760" y="16" width="172" height="22" rx="5" fill="#082E18" stroke="#22E53A" stroke-opacity="0.5" stroke-width="0.9"/>
+  <text x="846" y="30.5" text-anchor="middle" fill="#6DF67F" font-size="9.3" font-weight="800" class="mono">AUDIT SCORE: 100 / 100</text>
+
+  <!-- Top Section: Prompt Context Footprint Comparison -->
+  <rect x="28" y="52" width="904" height="106" rx="11" fill="#0D1628" stroke="#1E2E4A" stroke-width="1"/>
+  <text x="46" y="74" fill="#F8FAFC" font-size="11" font-weight="800" class="mono">CONTEXT WINDOW FOOTPRINT PER AGENT TURN (LOWER IS FASTER &amp; CHEAPER)</text>
+  <text x="914" y="74" text-anchor="end" fill="#22E53A" font-size="10.5" font-weight="800" class="mono">−98.4% SCHEMA BLOAT</text>
+
+  <!-- Bar 1: Traditional MCP -->
+  <text x="46" y="102" fill="#8DA2BF" font-size="10.5" font-weight="700" class="mono">Traditional MCP (50–400 tools)</text>
+  <rect x="278" y="90" width="520" height="16" rx="5" fill="#350B16" stroke="#FF2E4C" stroke-opacity="0.45" stroke-width="0.8"/>
+  <rect x="278" y="90" width="520" height="16" rx="5" fill="#FF2E4C" fill-opacity="0.82"/>
+  <text x="810" y="102" fill="#FF2E4C" font-size="10.8" font-weight="800" class="mono">~42,000 tokens</text>
+
+  <!-- Bar 2: KRONVEX Code Mode -->
+  <text x="46" y="134" fill="#F8FAFC" font-size="10.5" font-weight="800" class="mono">KRONVEX Code Mode (2 tools)</text>
+  <rect x="278" y="122" width="520" height="16" rx="5" fill="#121E36" stroke="#17233B" stroke-width="0.8"/>
+  <rect x="278" y="122" width="18" height="16" rx="5" fill="#22E53A"/>
+  <text x="308" y="134" fill="#22E53A" font-size="10.8" font-weight="800" class="mono">~650 tokens  (kronvex_search + kronvex_execute / kronvex_query)</text>
+
+  <!-- 4-Layer Security Defense Pipeline -->
+  <text x="28" y="182" fill="#8DA2BF" font-size="10" font-weight="800" class="mono">FOUR-LAYER DEFENSE-IN-DEPTH EXECUTION PIPELINE (P0 = 0 · P1 = 0)</text>
+
+  <!-- Gate 1 -->
+  <rect x="28" y="194" width="212" height="96" rx="10" fill="#0D1628" stroke="#1E2E4A" stroke-width="1"/>
+  <rect x="28" y="194" width="212" height="3.2" rx="1.6" fill="#00D4FF"/>
+  <text x="42" y="216" fill="#00D4FF" font-size="10" font-weight="800" class="mono">LAYER 01 // SANDBOX</text>
+  <text x="42" y="236" fill="#F8FAFC" font-size="11.5" font-weight="700" class="sans">Isolated node:vm Core</text>
+  <text x="42" y="254" fill="#8DA2BF" font-size="9.8" class="sans">Object.create(null) context.</text>
+  <text x="42" y="269" fill="#8DA2BF" font-size="9.8" class="sans">Zero process / fs / fetch / env.</text>
+
+  <!-- Gate 2 -->
+  <rect x="259" y="194" width="212" height="96" rx="10" fill="#0D1628" stroke="#1E2E4A" stroke-width="1"/>
+  <rect x="259" y="194" width="212" height="3.2" rx="1.6" fill="#22E53A"/>
+  <text x="273" y="216" fill="#22E53A" font-size="10" font-weight="800" class="mono">LAYER 02 // INJECTION</text>
+  <text x="273" y="236" fill="#F8FAFC" font-size="11.5" font-weight="700" class="sans">UUID Data Boundaries</text>
+  <text x="273" y="254" fill="#8DA2BF" font-size="9.8" class="sans">Per-call random UUID tags</text>
+  <text x="273" y="269" fill="#8DA2BF" font-size="9.8" class="sans">&lt;untrusted-data-UUID&gt; wrap.</text>
+
+  <!-- Gate 3 -->
+  <rect x="490" y="194" width="212" height="96" rx="10" fill="#0D1628" stroke="#1E2E4A" stroke-width="1"/>
+  <rect x="490" y="194" width="212" height="3.2" rx="1.6" fill="#FFE024"/>
+  <text x="504" y="216" fill="#FFE024" font-size="10" font-weight="800" class="mono">LAYER 03 // ANNOTATIONS</text>
+  <text x="504" y="236" fill="#F8FAFC" font-size="11.5" font-weight="700" class="sans">Strict Read-Only Hints</text>
+  <text x="504" y="254" fill="#8DA2BF" font-size="9.8" class="sans">readOnlyHint: true enforced.</text>
+  <text x="504" y="269" fill="#8DA2BF" font-size="9.8" class="sans">Zero destructive mutations.</text>
+
+  <!-- Gate 4 -->
+  <rect x="720" y="194" width="212" height="96" rx="10" fill="#0D1628" stroke="#1E2E4A" stroke-width="1"/>
+  <rect x="720" y="194" width="212" height="3.2" rx="1.6" fill="#FF2E4C"/>
+  <text x="734" y="216" fill="#FF2E4C" font-size="10" font-weight="800" class="mono">LAYER 04 // TRANSPORT</text>
+  <text x="734" y="236" fill="#F8FAFC" font-size="11.5" font-weight="700" class="sans">FilteredStdio &amp; SSRF</text>
+  <text x="734" y="254" fill="#8DA2BF" font-size="9.8" class="sans">4 MiB cap · Origin CSRF check.</text>
+  <text x="734" y="269" fill="#8DA2BF" font-size="9.8" class="sans">Legacy /sse retired (410).</text>
+
+  <!-- Animated Gate Connectors -->
+  <path d="M 240 242 L 259 242" stroke="#00D4FF" stroke-width="1.8"/>
+  <path d="M 471 242 L 490 242" stroke="#22E53A" stroke-width="1.8"/>
+  <path d="M 702 242 L 720 242" stroke="#FFE024" stroke-width="1.8"/>
+  <circle r="3.4" fill="#00D4FF">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 28 242 L 932 242"/>
+  </circle>
+
+  <!-- Bottom Dual Transport Bus -->
+  <rect x="28" y="308" width="904" height="42" rx="9" fill="#0D1628" stroke="url(#mcpArchdarkSec)" stroke-width="1.2"/>
+  <text x="48" y="333" fill="#00D4FF" font-size="10.2" font-weight="800" class="mono">REMOTE EDGE:</text>
+  <text x="140" y="333" fill="#F8FAFC" font-size="10.2" font-weight="700" class="mono">POST https://mcp.kronvex.org/mcp (Streamable HTTP)</text>
+  <text x="502" y="333" fill="#8DA2BF" font-size="11" class="mono">│</text>
+  <text x="520" y="333" fill="#22E53A" font-size="10.2" font-weight="800" class="mono">LOCAL STDIO:</text>
+  <text x="614" y="333" fill="#F8FAFC" font-size="10.2" font-weight="700" class="mono">node bin/kronvex-mcp.mjs [--mode classic]</text>
+</svg>
