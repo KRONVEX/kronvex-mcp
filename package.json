@@ -10,6 +10,7 @@
     "bin/",
     "worker/",
     "manifest/",
+    "SKILL.md",
     "README.md",
     "LICENSE"
   ],

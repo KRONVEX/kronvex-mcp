@@ -34,6 +34,7 @@
 
 <p align="center">
   <a href="https://kronvex.org/mcp"><b>Interactive MCP Playground</b></a> &nbsp;·&nbsp;
+  <a href="SKILL.md"><b>Agent SKILL.md</b></a> &nbsp;·&nbsp;
   <a href="https://kronvex.org/.well-known/mcp.json"><b>Discovery Manifest</b></a> &nbsp;·&nbsp;
   <a href="#1-click-client-integration"><b>Client Setup</b></a> &nbsp;·&nbsp;
   <a href="#protocol-tools-resources--prompts"><b>Tools &amp; Protocol</b></a> &nbsp;·&nbsp;
@@ -184,6 +185,7 @@ kronvex-mcp/
 │   ├── worker.js             # Stateless Cloudflare Workers Streamable HTTP MCP gateway
 │   └── wrangler.toml         # Ready-to-deploy Cloudflare Workers manifest
 ├── manifest/mcp.json         # /.well-known/mcp.json discovery card
+├── SKILL.md                  # Canonical Agent Skill specification (kronvex.org/mcp/SKILL.md)
 ├── assets/                   # Dark/Light adaptive SVG banners & architecture diagrams
 ├── tests/
 │   ├── mcp.test.mjs          # Protocol, security & UUID boundary verification suite
