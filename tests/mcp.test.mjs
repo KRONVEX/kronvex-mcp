@@ -33,18 +33,22 @@ test('Stdio Code Mode: initialize, 2026-07-28 server/discover, 2 read-only tools
 
   assert.equal(replies.length, 5);
   assert.equal(replies[0].result.serverInfo.name, 'kronvex-mcp');
+  assert.equal(replies[0].result.serverInfo.version, '2.1.0');
   assert.equal(replies[1].result.protocolVersion, '2026-07-28');
   assert.equal(replies[1].result.readOnly, true);
   assert.equal(replies[2].result.tools.length, 2);
   assert.deepEqual(replies[2].result.tools.map((t) => t.name), ['kronvex_search', 'kronvex_execute']);
   assert.ok(replies[2].result.tools.every((t) => t.annotations.readOnlyHint === true));
-  assert.equal(replies[3].result.resources.length, 3);
+  assert.equal(replies[3].result.resources.length, 4);
+  assert.ok(replies[3].result.resources.some((r) => r.uri === 'kronvex://blog'));
   assert.equal(replies[4].result.prompts.length, 1);
 });
 
-test('Stdio Classic Mode exposes 6 individual read-only tools', () => {
+test('Stdio Classic Mode exposes 8 individual read-only tools including projects and blog', () => {
   const [reply] = runStdio([{ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }], ['--mode', 'classic']);
-  assert.equal(reply.result.tools.length, 6);
+  assert.equal(reply.result.tools.length, 8);
+  assert.ok(reply.result.tools.some((t) => t.name === 'kronvex_list_projects'));
+  assert.ok(reply.result.tools.some((t) => t.name === 'kronvex_list_blog'));
   assert.ok(reply.result.tools.every((t) => t.annotations.readOnlyHint === true));
 });
 
@@ -64,4 +68,26 @@ test('Remote Streamable HTTP Worker handles /mcp JSON-RPC, UUID boundaries & ret
   const body = await callRes.json();
   assert.ok(body.result.structuredContent.totalMatches >= 1);
   assert.match(body.result.content[0].text, /<untrusted-data-[0-9a-f-]+>/);
+
+  const blogSearchRes = await handleEdgeRequest(
+    new Request('https://mcp.kronvex.org/mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'kronvex_search', arguments: { query: 'python', category: 'blog', limit: 5 } } }),
+    }),
+    mockFetchJson
+  );
+  assert.equal(blogSearchRes.status, 200);
+  assert.ok((await blogSearchRes.json()).result.structuredContent.totalMatches >= 1);
+
+  const blogResourceRes = await handleEdgeRequest(
+    new Request('https://mcp.kronvex.org/mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 11, method: 'resources/read', params: { uri: 'kronvex://blog' } }),
+    }),
+    mockFetchJson
+  );
+  assert.equal(blogResourceRes.status, 200);
+  assert.equal((await blogResourceRes.json()).result.contents[0].uri, 'kronvex://blog');
 });

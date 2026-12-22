@@ -48,12 +48,12 @@
   </picture>
 </p>
 
-Conventional MCP servers flood an LLM context window with 50–400 redundant JSON tool schemas (`~42,000+ tokens` burned on every turn). **KRONVEX MCP** implements the **NexusMCP Code-Mode** architecture, giving AI agents full query power over KRONVEX apps, local WebGPU AI models, `SKILL.md` workflows, Top-21 research papers, services, and case studies in **just 2 read-only tools (`~650 tokens`)**.
+Conventional MCP servers flood an LLM context window with 50–400 redundant JSON tool schemas (`~42,000+ tokens` burned on every turn). **KRONVEX MCP v2.1.0** implements the **NexusMCP Code-Mode** architecture, giving AI agents full query power over KRONVEX apps, 11 open-source GitHub projects & Golden Templates, KRONVEX Blog dispatches, local WebGPU AI models, 12 published `SKILL.md` `.zip` packs, Top-21 research papers, services, and case studies in **just 2 read-only tools (`~650 tokens`)**.
 
 | Mode | Transport | Exposed Tools | Context Cost | Security Audit |
 | :--- | :--- | :--- | :---: | :---: |
 | **Code Mode (Default)** | Streamable HTTP &amp; `stdio` | `kronvex_search` + `kronvex_execute` (or `kronvex_query`) | **~650 tokens** | **100 / 100** |
-| **Classic Mode (`--mode classic`)** | Local `stdio` | 6 dedicated read-only `kronvex_*` tools | ~1,900 tokens | **100 / 100** |
+| **Classic Mode (`--mode classic`)** | Local `stdio` | 8 dedicated read-only `kronvex_*` tools (incl. `projects` &amp; `blog`) | ~2,300 tokens | **100 / 100** |
 | *Traditional Multi-Tool MCP* | *Legacy SSE / stdio* | *50 – 400 individual schemas* | *~42,000+ tokens* | *Varies* |
 
 ---
@@ -98,7 +98,7 @@ claude mcp add --transport http kronvex https://mcp.kronvex.org/mcp
 # Local zero-dependency stdio server (Code Mode — default)
 node bin/kronvex-mcp.mjs
 
-# Local stdio server (Classic Mode escape hatch — 6 explicit tools)
+# Local stdio server (Classic Mode escape hatch — 8 explicit tools)
 node bin/kronvex-mcp.mjs --mode classic
 ```
 
@@ -135,11 +135,10 @@ curl -sS -X POST "https://mcp.kronvex.org/mcp" \
 | `kronvex_execute` *(stdio)* / `kronvex_query` *(edge)* | `readOnlyHint: true`, `destructiveHint: false` | Execute read-only structured queries or sandboxed `node:vm` filtering over KRONVEX catalog datasets |
 
 #### Resources
-- `kronvex://catalog/summary` — Unified platform overview &amp; schema index
-- `kronvex://catalog/apps` — Signed Windows &amp; Android application metadata
-- `kronvex://catalog/models` — WebGPU/ONNX &amp; GGUF local AI catalog
-- `kronvex://catalog/research` — Top 21 frontier AI &amp; computing arXiv papers
-- `kronvex://catalog/top21` — 6h auto-synchronized GitHub &amp; Hugging Face Top-21 radar
+- `kronvex://catalog` — Unified platform catalog (apps, 11 projects, 12 skills, models, blog index, services &amp; case studies)
+- `kronvex://blog` — Published KRONVEX Blog dispatches &amp; daily publishing schedule
+- `kronvex://research` — Top 21 frontier AI &amp; computing arXiv papers
+- `kronvex://top21` — 6h auto-synchronized GitHub &amp; Hugging Face Top-21 radar
 
 #### Prompts
 - `recommend-local-ai` — Hardware-aware local LLM selector given user RAM/GPU specs
@@ -208,7 +207,7 @@ kronvex-mcp/
     </tr>
     <tr>
       <td><a href="https://github.com/KRONVEX/kronvex-cli"><b><code>kronvex-cli</code></b></a></td>
-      <td>33-Capability Agent-Native Terminal, Live MCP Client, Security/SEO Auditors &amp; Arcade</td>
+      <td>35-Capability Agent-Native Terminal, Blog, 12 Skills, 11 Repos, Live MCP, Security/SEO Auditors &amp; Arcade</td>
       <td align="center"><a href="https://kronvex.org/cli"><code>kronvex.org/cli</code></a></td>
       <td align="center"><code>0</code></td>
     </tr>
