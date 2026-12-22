@@ -27,6 +27,12 @@
 </p>
 
 <p align="center">
+
+[![MCP Badge](https://lobehub.com/badge/mcp/kronvex-kronvex-mcp)](https://lobehub.com/mcp/kronvex-kronvex-mcp)
+
+</p>
+
+<p align="center">
   <a href="https://kronvex.org/mcp"><b>Interactive MCP Playground</b></a> &nbsp;·&nbsp;
   <a href="https://kronvex.org/.well-known/mcp.json"><b>Discovery Manifest</b></a> &nbsp;·&nbsp;
   <a href="#1-click-client-integration"><b>Client Setup</b></a> &nbsp;·&nbsp;
