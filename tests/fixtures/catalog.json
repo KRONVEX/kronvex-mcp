@@ -1,19 +1,22 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-22T12:08:45.245Z",
+  "generatedAt": "2026-12-27T15:42:11.250Z",
   "syncedAt": "2026-11-22T11:25:18.609Z",
   "organization": {
     "name": "KRONVEX",
     "handle": "KRONVEX",
     "tagline": "Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.",
     "githubUrl": "https://github.com/KRONVEX",
+    "linkedinUrl": "https://www.linkedin.com/company/kronvex-org/",
     "orgProfileRepoUrl": "https://github.com/KRONVEX/.github",
     "founderName": "Khalid Naami",
+    "founderRole": "Founder & CEO",
     "founderGithub": "https://github.com/khalid-naami",
+    "founderLinkedin": "https://www.linkedin.com/in/khalid-naami/",
     "founderSite": "https://khalidnaami.com",
     "contactEmail": "research@kronvex.org",
     "founderEmail": "research@khalidnaami.com",
-    "twitterUrl": "https://twitter.com/khalidnaami0"
+    "twitterUrl": "https://x.com/khalidnaami0"
   },
   "pillars": [
     {
@@ -36,7 +39,7 @@
       "code": "02",
       "title": "Market Intelligence",
       "subtitle": "Quant Pipelines · Macro Signals · Risk",
-      "description": "Real-time quantitative analytics, options flow telemetry, volatility surfaces, and geopolitical macro feeds engineered to distill noise into signal.",
+      "description": "Real-time quantitative analytics, options flow telemetry, volatility surfaces, and macroeconomic data feeds engineered to distill noise into signal.",
       "stack": [
         "Python",
         "FastAPI",
@@ -1441,18 +1444,141 @@
   ],
   "blog": [
     {
+      "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
+      "issueNumber": 8,
+      "title": "Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI & API",
+      "subtitle": "How we cut MCP prompt token overhead by 98.4% and unified REST v1, OpenAPI 3.1, and Streamable HTTP on one $0/month Cloudflare Worker.",
+      "excerpt": "Engineering teardown of kronvex-mcp, kronvex-cli v2.1, and kronvex-api: Code-Mode MCP architecture, UUID untrusted-data framing, and unified edge routing.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-27",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "MCP",
+        "Code Mode",
+        "Cloudflare Workers",
+        "CLI",
+        "REST API",
+        "KRONVEX Projects"
+      ],
+      "url": "https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge"
+    },
+    {
+      "slug": "mathematics-of-quantization-4bit-llms",
+      "issueNumber": 7,
+      "title": "The Math of Quantization: How 4-Bit Numbers Shrink LLMs",
+      "subtitle": "Inside affine scaling, block-wise group quantization, and why compressing 32-bit neural weights to 4 bits preserves reasoning quality.",
+      "excerpt": "Learn the exact linear algebra behind INT8 and INT4 model quantization: scale factors, zero-points, outlier channels, and RAM savings on consumer laptops.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-26",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Applied Mathematics & ML",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Quantization",
+        "Mathematics",
+        "GGUF",
+        "ONNX",
+        "Science"
+      ],
+      "url": "https://kronvex.org/blog/mathematics-of-quantization-4bit-llms"
+    },
+    {
+      "slug": "local-first-ai-vs-cloud-apis-webgpu",
+      "issueNumber": 6,
+      "title": "Local-First AI vs. Cloud APIs: WebGPU & Edge Economics",
+      "subtitle": "Why executing quantized ONNX and GGUF models directly on visitor hardware rewrites privacy guarantees and unit economics.",
+      "excerpt": "Compare cloud LLM APIs against local WebGPU/ONNX browser inference: marginal cost curves, zero-byte data privacy, and hybrid routing strategies.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-25",
+      "readingMinutes": 7,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "Local-First AI",
+        "WebGPU",
+        "ONNX",
+        "GGUF",
+        "Privacy",
+        "Technology"
+      ],
+      "url": "https://kronvex.org/blog/local-first-ai-vs-cloud-apis-webgpu"
+    },
+    {
+      "slug": "rust-beyond-hype-memory-safety-systems",
+      "issueNumber": 5,
+      "title": "Rust Beyond the Hype: Ownership & Systems Engineering",
+      "subtitle": "How compile-time borrow checking eliminates entire vulnerability classes while delivering predictable low-latency native binaries.",
+      "excerpt": "An engineering breakdown of Rust ownership, borrowing, zero-cost abstractions, and why KRONVEX uses Rust + Tauri v2 for native cross-platform desktop cores.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-24",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "tags": [
+        "Rust",
+        "Systems Programming",
+        "Memory Safety",
+        "Tauri",
+        "Languages"
+      ],
+      "url": "https://kronvex.org/blog/rust-beyond-hype-memory-safety-systems"
+    },
+    {
+      "slug": "inside-kronvex-12-skill-agent-suite",
+      "issueNumber": 4,
+      "title": "Inside KRONVEX’s 12-Skill Agent Suite: Zero-Dep Engines",
+      "subtitle": "How we engineered 12 portable SKILL.md bundles covering AppSec, Graph Memory, Token FinOps, DevOps, and Zero-GPU UI with zero external dependencies.",
+      "excerpt": "Explore KRONVEX’s 12 open-source Agent Skills: zero-dep local CLIs ($0 LLM) packaged as SHA-256 .ZIP bundles for Antigravity, Claude Code & Cursor.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-23",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "tags": [
+        "Agent Skills",
+        "SKILL.md",
+        "Zero-Dependency",
+        "IronWall",
+        "SynapseGraph",
+        "ZeroBurn"
+      ],
+      "url": "https://kronvex.org/blog/inside-kronvex-12-skill-agent-suite"
+    },
+    {
       "slug": "welcome-to-kronvex-open-ecosystem",
       "issueNumber": 1,
       "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
       "subtitle": "Why we built a 25-repository parent engineering organization around local execution, transparent interfaces, and zero-tracking software.",
-      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 agent skills, and zero-cost edge infrastructure.",
       "category": "company",
       "categoryLabel": "Company",
       "publishDate": "2026-12-22",
       "readingMinutes": 6,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "tags": [
@@ -1493,7 +1619,7 @@
       "issueNumber": 3,
       "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
       "subtitle": "Why moving weights across silicon wires—not raw matrix FLOPS—sets the speed limit of modern LLM inference.",
-      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second and why quantization accelerates edge GPUs.",
       "category": "science",
       "categoryLabel": "Science & Math",
       "publishDate": "2026-12-22",

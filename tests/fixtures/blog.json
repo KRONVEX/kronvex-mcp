@@ -1,29 +1,481 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-22T12:08:45.245Z",
-  "asOfDate": "2026-12-22",
-  "count": 3,
+  "generatedAt": "2026-12-27T15:42:11.250Z",
+  "asOfDate": "2026-12-27",
+  "count": 8,
   "schedule": {
     "totalPlanned": 24,
-    "publishedCount": 3,
-    "upcomingCount": 21,
-    "nextPublishDate": "2026-12-23"
+    "publishedCount": 8,
+    "upcomingCount": 16,
+    "nextPublishDate": "2026-12-28"
   },
   "rssUrl": "https://kronvex.org/rss.xml",
   "posts": [
+    {
+      "slug": "collapsing-40-mcp-tools-into-2-kronvex-edge",
+      "issueNumber": 8,
+      "title": "Collapsing 40+ MCP Tools Into 2: kronvex-mcp, CLI & API",
+      "subtitle": "How we cut MCP prompt token overhead by 98.4% and unified REST v1, OpenAPI 3.1, and Streamable HTTP on one $0/month Cloudflare Worker.",
+      "excerpt": "Engineering teardown of kronvex-mcp, kronvex-cli v2.1, and kronvex-api: Code-Mode MCP architecture, UUID untrusted-data framing, and unified edge routing.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-27",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Precision modular obsidian cubes illuminated by cyan architectural lines representing KRONVEX MCP and CLI architecture",
+      "diagramType": "mcp-codemode",
+      "diagramCaption": "Code Mode replaces dozens of verbose tool schemas with two structured entrypoints (~650 tokens total).",
+      "tags": [
+        "MCP",
+        "Code Mode",
+        "Cloudflare Workers",
+        "CLI",
+        "REST API",
+        "KRONVEX Projects"
+      ],
+      "tldr": [
+        "Classic MCP servers inject 40–200 tool JSON schemas into every conversation, wasting up to 40,000+ prompt tokens before the user even asks a question.",
+        "kronvex-mcp uses NexusMCP Code Mode: just 2 read-only tools (kronvex_search and kronvex_query) consuming ~650 tokens—a 98.4% reduction.",
+        "One single 30 KB Cloudflare Worker serves api.kronvex.org/v1/* (REST + OpenAPI 3.1) and mcp.kronvex.org/mcp (JSON-RPC 2.0) on the free tier."
+      ],
+      "metrics": [
+        {
+          "label": "Token Reduction",
+          "value": "-98.4%"
+        },
+        {
+          "label": "Schema Footprint",
+          "value": "~650 Tokens"
+        },
+        {
+          "label": "CLI Capabilities",
+          "value": "34 Commands"
+        },
+        {
+          "label": "REST v1 Paths",
+          "value": "21 Endpoints"
+        }
+      ],
+      "sections": [
+        {
+          "id": "schema-bloat-problem",
+          "heading": "The Hidden Tax of Tool Schema Bloat",
+          "paragraphs": [
+            "When teams connect three or four MCP servers to a coding agent, tool definitions alone can swallow a third of the effective context window. Worse, accuracy degrades as models choose between dozens of near-duplicate tools like list_apps, get_app_by_id, search_apps, and filter_apps_by_os.",
+            "Code Mode solves both cost and selection accuracy. By exposing one fuzzy discovery tool (kronvex_search) and one structured dataset query tool with field projection (kronvex_query), agents fetch exact slices in a single round-trip."
+          ]
+        },
+        {
+          "id": "three-surfaces-one-worker",
+          "heading": "Three Developer Surfaces on One Edge Gateway",
+          "paragraphs": [
+            "Maintaining separate codebases for REST APIs, MCP gateways, and CLI clients causes schema drift. In KRONVEX v2.1, a single build script generates /api/catalog.json, /api/blog.json, and /openapi.json directly from TypeScript source data, while one Cloudflare Worker serves both api.kronvex.org and mcp.kronvex.org."
+          ],
+          "code": {
+            "lang": "bash",
+            "filename": "query-kronvex-edge.sh",
+            "snippet": "# Query live REST API v1 (with field projection)\ncurl -s \"https://api.kronvex.org/v1/projects?fields=repo,category\"\n\n# Call Code-Mode MCP directly over Streamable HTTP\ncurl -s -X POST https://mcp.kronvex.org/mcp \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"kronvex_search\",\"arguments\":{\"query\":\"rust\",\"category\":\"projects\"}}}'"
+          },
+          "callout": {
+            "label": "Untrusted Data Defense",
+            "text": "Every MCP tool response wraps catalog payloads inside a per-call random UUID tag (<untrusted-data-UUID>) with an explicit data-only boundary to resist indirect prompt injection."
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Connect to KRONVEX MCP Server",
+          "href": "/mcp"
+        },
+        {
+          "label": "Explore KRONVEX CLI v2.1",
+          "href": "/cli"
+        },
+        {
+          "label": "Try Live REST API Explorer",
+          "href": "/api-docs"
+        }
+      ],
+      "url": "https://kronvex.org/blog/collapsing-40-mcp-tools-into-2-kronvex-edge"
+    },
+    {
+      "slug": "mathematics-of-quantization-4bit-llms",
+      "issueNumber": 7,
+      "title": "The Math of Quantization: How 4-Bit Numbers Shrink LLMs",
+      "subtitle": "Inside affine scaling, block-wise group quantization, and why compressing 32-bit neural weights to 4 bits preserves reasoning quality.",
+      "excerpt": "Learn the exact linear algebra behind INT8 and INT4 model quantization: scale factors, zero-points, outlier channels, and RAM savings on consumer laptops.",
+      "category": "science",
+      "categoryLabel": "Science & Math",
+      "publishDate": "2026-12-26",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Applied Mathematics & ML",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Three-dimensional geometric lattice sphere and luminous harmonic wave interference on deep midnight obsidian",
+      "diagramType": "quantization-bits",
+      "diagramCaption": "Block-wise INT4 quantization reduces a 7B model from ~28 GB (FP32) to ~4.1 GB with minimal accuracy loss.",
+      "tags": [
+        "Quantization",
+        "Mathematics",
+        "GGUF",
+        "ONNX",
+        "Science"
+      ],
+      "tldr": [
+        "Neural network weights follow concentrated bell-shaped distributions, meaning full 32-bit floating-point precision wastes most of its dynamic range.",
+        "Block-wise affine quantization groups 32 to 128 weights under a shared high-precision scale factor, preventing single outlier weights from distorting the whole layer.",
+        "Going from FP16 to Q4_K_M shrinks RAM usage by roughly 3.5x–4x while retaining over 98% of benchmark capability."
+      ],
+      "metrics": [
+        {
+          "label": "FP32 (7B Model)",
+          "value": "~28.0 GB"
+        },
+        {
+          "label": "FP16 (7B Model)",
+          "value": "~14.0 GB"
+        },
+        {
+          "label": "INT4 Q4_K_M",
+          "value": "~4.1 GB"
+        },
+        {
+          "label": "Typical Block Size",
+          "value": "32–128 Weights"
+        }
+      ],
+      "sections": [
+        {
+          "id": "affine-quantization-formula",
+          "heading": "Mapping Real Numbers Onto 16 Discrete Levels",
+          "paragraphs": [
+            "A 4-bit signed integer can represent only 16 distinct values (-8 through +7). To compress a block of floating-point weights w without destroying relative proportions, symmetric quantization computes a single scale factor s = max(|w|) / 7, stores q = round(w / s), and reconstructs w_hat = q * s on the fly during matrix multiplication.",
+            "The dequantization happens inside fast on-chip registers immediately before the multiply-accumulate unit, so the memory bus only carries compact 4-bit packets."
+          ],
+          "code": {
+            "lang": "python",
+            "filename": "block_quantize_int4.py",
+            "snippet": "def quantize_block_int4(weights: list[float]) -> tuple[list[int], float]:\n    max_abs = max(abs(w) for w in weights) or 1e-8\n    scale = max_abs / 7.0\n    q_vals = [max(-8, min(7, round(w / scale))) for w in weights]\n    return q_vals, scale\n\ndef dequantize_block(q_vals: list[int], scale: float) -> list[float]:\n    return [q * scale for q in q_vals]\n\nsample = [0.12, -0.48, 0.91, -0.05, 0.34]\nq, s = quantize_block_int4(sample)\nerr = max(abs(a - b) for a, b in zip(sample, dequantize_block(q, s)))\nprint(\"Quantized:\", q, \"| Max reconstruction error:\", round(err, 4))"
+          }
+        },
+        {
+          "id": "why-block-grouping-matters",
+          "heading": "Handling Outlier Weights Without Crushing Precision",
+          "paragraphs": [
+            "If an entire 4,096-element weight row shares one scale factor and a single weight spikes to 12.0 while the rest hover near 0.2, nearly every normal weight rounds to zero. Splitting rows into small blocks of 32 or 64 weights isolates outliers inside their own tiny block, preserving fine structure everywhere else.",
+            "Mixed-precision schemes like GGUF K-quants go one step further: they keep sensitive attention projections and token embeddings at 6-bit or 8-bit while compressing feed-forward layers to 4-bit."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Browse Quantized ONNX & GGUF Models",
+          "href": "/models"
+        },
+        {
+          "label": "Run the Python Edge Quantization Lab",
+          "href": "https://github.com/KRONVEX/kronvex-ai-for-beginners",
+          "external": true
+        }
+      ],
+      "url": "https://kronvex.org/blog/mathematics-of-quantization-4bit-llms"
+    },
+    {
+      "slug": "local-first-ai-vs-cloud-apis-webgpu",
+      "issueNumber": 6,
+      "title": "Local-First AI vs. Cloud APIs: WebGPU & Edge Economics",
+      "subtitle": "Why executing quantized ONNX and GGUF models directly on visitor hardware rewrites privacy guarantees and unit economics.",
+      "excerpt": "Compare cloud LLM APIs against local WebGPU/ONNX browser inference: marginal cost curves, zero-byte data privacy, and hybrid routing strategies.",
+      "category": "technology",
+      "categoryLabel": "Technology & AI",
+      "publishDate": "2026-12-25",
+      "readingMinutes": 7,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Minimalist optical glass neural lens refracting cyan and emerald light beams across a matte black plane",
+      "diagramType": "local-ai",
+      "diagramCaption": "WebGPU and ONNX shift recurring per-token server costs directly onto cached local compute.",
+      "tags": [
+        "Local-First AI",
+        "WebGPU",
+        "ONNX",
+        "GGUF",
+        "Privacy",
+        "Technology"
+      ],
+      "tldr": [
+        "Cloud AI products face inverse unit economics: every active user increases recurring GPU inference bills.",
+        "Modern WebGPU + quantized ONNX weights let browsers run 135M–1.5B instruct models offline with 0 bytes sent to external servers.",
+        "The optimal architecture for 2026 is tiered: run classification, extraction, drafting, and private chat locally, reserving frontier cloud reasoning only for genuinely hard multi-step synthesis."
+      ],
+      "metrics": [
+        {
+          "label": "External Data Sent",
+          "value": "0 Bytes"
+        },
+        {
+          "label": "Smallest Browser Model",
+          "value": "~140 MB"
+        },
+        {
+          "label": "Marginal Inference Cost",
+          "value": "$0.00"
+        },
+        {
+          "label": "Fallback Runtime",
+          "value": "WASM CPU"
+        }
+      ],
+      "sections": [
+        {
+          "id": "the-marginal-cost-trap",
+          "heading": "The Marginal Cost Trap of Cloud-Only AI",
+          "paragraphs": [
+            "Traditional static web apps enjoy near-zero marginal cost: serving the 100,000th visitor costs practically nothing over a CDN. Cloud-only AI breaks that economics overnight because every keystroke triggers metered GPU tokens.",
+            "When you move inference to WebGPU or local Ollama/llama.cpp runtimes, weights download once into browser Cache Storage or local disk and execute on hardware the user already owns."
+          ]
+        },
+        {
+          "id": "adaptive-hardware-routing",
+          "heading": "Hardware-Adaptive Model Selection in the Browser",
+          "paragraphs": [
+            "Not every visitor arrives with a discrete GPU. A resilient local-first platform detects WebGPU adapter support, CPU core count, and available device memory before recommending a checkpoint."
+          ],
+          "code": {
+            "lang": "typescript",
+            "filename": "hardware-tier.ts",
+            "snippet": "export async function selectLocalRuntime(): Promise<'webgpu' | 'wasm'> {\n  if (typeof navigator !== 'undefined' && 'gpu' in navigator) {\n    const adapter = await (navigator as Navigator & { gpu: { requestAdapter(): Promise<unknown> } }).gpu.requestAdapter();\n    if (adapter) return 'webgpu';\n  }\n  return 'wasm';\n}"
+          }
+        },
+        {
+          "id": "hybrid-routing-discipline",
+          "heading": "When Local Wins vs. When Frontier Cloud Makes Sense",
+          "paragraphs": [
+            "Local 135M–3B models already excel at instant summarization, structured JSON extraction, translation drafts, private note search, and interactive education. Frontier cloud models remain essential for complex cross-repository architecture and novel mathematical proofs.",
+            "Routing routine tasks locally cuts latency, protects confidential data, and keeps open-source platforms financially sustainable without paywalls."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Launch KRONVEX Browser AI Studio",
+          "href": "/models?tab=chat"
+        },
+        {
+          "label": "Check Recommended Models by RAM via API",
+          "href": "/api-docs"
+        }
+      ],
+      "url": "https://kronvex.org/blog/local-first-ai-vs-cloud-apis-webgpu"
+    },
+    {
+      "slug": "rust-beyond-hype-memory-safety-systems",
+      "issueNumber": 5,
+      "title": "Rust Beyond the Hype: Ownership & Systems Engineering",
+      "subtitle": "How compile-time borrow checking eliminates entire vulnerability classes while delivering predictable low-latency native binaries.",
+      "excerpt": "An engineering breakdown of Rust ownership, borrowing, zero-cost abstractions, and why KRONVEX uses Rust + Tauri v2 for native cross-platform desktop cores.",
+      "category": "languages",
+      "categoryLabel": "Programming Languages",
+      "publishDate": "2026-12-24",
+      "readingMinutes": 7,
+      "author": {
+        "name": "KRONVEX Systems Research",
+        "role": "Language & Runtime Engineering",
+        "url": "https://kronvex.org/blog"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Sculptural translucent sapphire and smoked-glass geometric polyhedra in precise alignment",
+      "diagramType": "rust-memory",
+      "diagramCaption": "Rust shifts memory safety and data-race verification from runtime garbage collection to compile-time ownership proofs.",
+      "tags": [
+        "Rust",
+        "Systems Programming",
+        "Memory Safety",
+        "Tauri",
+        "Languages"
+      ],
+      "tldr": [
+        "Roughly 70% of high-severity vulnerabilities in legacy C/C++ codebases trace back to memory safety errors—use-after-free, buffer overflows, and data races.",
+        "Rust enforces single ownership and aliasing-XOR-mutability at compile time, eliminating both manual free() bugs and stop-the-world garbage collector pauses.",
+        "We build our kronvex-template-desktop core on Rust + Tauri v2 to ship ~15 MB encrypted desktop binaries with native OS performance."
+      ],
+      "metrics": [
+        {
+          "label": "GC Pause Time",
+          "value": "0 ms"
+        },
+        {
+          "label": "Memory Bug Class",
+          "value": "Blocked at Compile"
+        },
+        {
+          "label": "Tauri Core Size",
+          "value": "< 15 MB"
+        },
+        {
+          "label": "Concurrency Safety",
+          "value": "Send / Sync"
+        }
+      ],
+      "sections": [
+        {
+          "id": "aliasing-xor-mutability",
+          "heading": "The One Rule That Changes Everything",
+          "paragraphs": [
+            "Developers new to Rust often fixate on syntax, yet the real breakthrough is one invariant: at any instant, a value may have either many immutable readers (&T) or exactly one mutable writer (&mut T)—never both.",
+            "That rule prevents iterator invalidation in single-threaded code and automatically prevents data races across threads, because shared mutable state must pass through explicit synchronization primitives like Mutex or RwLock."
+          ],
+          "code": {
+            "lang": "rust",
+            "filename": "vault_key.rs",
+            "snippet": "pub struct VaultBuffer {\n    bytes: Vec<u8>,\n}\n\nimpl Drop for VaultBuffer {\n    fn drop(&mut self) {\n        // Deterministically scrub sensitive key material when scope exits\n        for b in &mut self.bytes {\n            unsafe { std::ptr::write_volatile(b, 0) };\n        }\n    }\n}"
+          }
+        },
+        {
+          "id": "when-to-pick-rust",
+          "heading": "Where Rust Shines—and Where Simpler Tools Win",
+          "paragraphs": [
+            "Good engineering avoids language dogmatism. Rust excels in long-lived native desktop shells, cryptographic vaults, high-throughput parsers, WebAssembly modules, and network proxies where predictable p99 latency and binary footprint matter.",
+            "For rapid UI iteration or glue scripts, TypeScript and Python remain far quicker to iterate. Pairing a typed Rust core with a clean web UI via Tauri v2 captures the strengths of both ecosystems without bundling an entire Chromium instance inside every desktop app."
+          ]
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Inspect kronvex-template-desktop (Rust + Tauri v2)",
+          "href": "https://github.com/KRONVEX/kronvex-template-desktop",
+          "external": true
+        },
+        {
+          "label": "Browse All GitHub Projects",
+          "href": "/apps#github-projects"
+        }
+      ],
+      "url": "https://kronvex.org/blog/rust-beyond-hype-memory-safety-systems"
+    },
+    {
+      "slug": "inside-kronvex-12-skill-agent-suite",
+      "issueNumber": 4,
+      "title": "Inside KRONVEX’s 12-Skill Agent Suite: Zero-Dep Engines",
+      "subtitle": "How we engineered 12 portable SKILL.md bundles covering AppSec, Graph Memory, Token FinOps, DevOps, and Zero-GPU UI with zero external dependencies.",
+      "excerpt": "Explore KRONVEX’s 12 open-source Agent Skills: zero-dep local CLIs ($0 LLM) packaged as SHA-256 .ZIP bundles for Antigravity, Claude Code & Cursor.",
+      "category": "projects",
+      "categoryLabel": "KRONVEX Projects",
+      "publishDate": "2026-12-23",
+      "readingMinutes": 8,
+      "author": {
+        "name": "Khalid Naami",
+        "role": "Founder & CEO, KRONVEX",
+        "url": "https://khalidnaami.com"
+      },
+      "coverImage": "/kronvex-og.png",
+      "coverAlt": "Interlocking dark brushed-metal modular architectural cubes glowing with cyan rim light",
+      "diagramType": "skills-suite",
+      "diagramCaption": "Twelve zero-dependency SKILL.md engines pair progressive documentation with deterministic local CLIs.",
+      "tags": [
+        "Agent Skills",
+        "SKILL.md",
+        "Zero-Dependency",
+        "IronWall",
+        "SynapseGraph",
+        "ZeroBurn"
+      ],
+      "tldr": [
+        "Prompts alone are non-deterministic. Every KRONVEX Agent Skill pairs a compact SKILL.md router with a zero-dependency local CLI that computes exact facts before the LLM reasons.",
+        "All 12 engines are published publicly on github.com/KRONVEX and packaged as individual or bundled .ZIP downloads (954.1 KB total) with SHA-256 verification.",
+        "Progressive disclosure keeps idle context tiny: agents load only the exact reference playbook matching the active engineering task."
+      ],
+      "metrics": [
+        {
+          "label": "Published Engines",
+          "value": "12 Skills"
+        },
+        {
+          "label": "External npm/pip Deps",
+          "value": "0 Deps"
+        },
+        {
+          "label": "Master .ZIP Bundle",
+          "value": "954.1 KB"
+        },
+        {
+          "label": "Compatible Runtimes",
+          "value": "4+ Agents"
+        }
+      ],
+      "sections": [
+        {
+          "id": "why-prompts-alone-fail",
+          "heading": "Why Pure Markdown Prompts Break in Production",
+          "paragraphs": [
+            "Most public AI skill repositories consist of long prose checklists. When an agent audits security, checks WCAG contrast, or inspects a 200-file codebase purely by reading instructions, it burns tens of thousands of tokens and still misses concrete edge cases.",
+            "Our rule across all 12 KRONVEX skills is simple: offload deterministic measurement to local code ($0 LLM cost) and reserve the language model for judgment, architecture, and synthesis."
+          ]
+        },
+        {
+          "id": "the-twelve-engines",
+          "heading": "The Complete 12-Engine Suite",
+          "paragraphs": [
+            "Each skill solves one high-leverage engineering domain and installs cleanly into Antigravity, Claude Code, Cursor, or Gemini CLI without running `npm install` or downloading binary bloat."
+          ],
+          "bullets": [
+            "NexusMCP & ZeroBurn: collapse bloated MCP tool schemas by 98% and compress CLI/JSON outputs with exact hash recall.",
+            "IronWall v4.5 & InfraPulse: 10-engine security scanner (OSV.dev, CISA KEV, EPSS, taint flow, SkillSpector) plus zero-downtime SQL/Docker/K8s/CI auditing.",
+            "SynapseGraph & ForgeCore: SQLite WAL + FTS5 codebase memory graph with PageRank blast-radius analysis, paired with TDD and contract-diff gates.",
+            "OptixZero, CleanCraft & RankPulse: zero-GPU 60fps optical UI tokens, WCAG 2.2 edge-map diffing, and unified SEO + GEO auditing.",
+            "TrueVoice, DocForge & CareerPilot: multilingual EN/AR authentic prose auditing, local zero-dep .docx/.xlsx/.pptx/PDF creation, and offline job-search pipelines."
+          ]
+        },
+        {
+          "id": "download-and-verify",
+          "heading": "Installing Any Skill in Seconds",
+          "paragraphs": [
+            "Every engine is mirrored as an independent GitHub repository and distributed directly from kronvex.org/skills with reproducible SHA-256 hashes. You can also fetch any single skill via the official KRONVEX CLI."
+          ],
+          "code": {
+            "lang": "bash",
+            "filename": "install-kronvex-skill.sh",
+            "snippet": "# Inspect all 12 published skills and their .ZIP package checksums\nnode kronvex.mjs skills list\n\n# Download and verify a specific skill manifest\nnode kronvex.mjs skills info ironwall-advanced-security"
+          }
+        }
+      ],
+      "relatedLinks": [
+        {
+          "label": "Download All 12 Skills (.ZIP Bundle)",
+          "href": "/skills"
+        },
+        {
+          "label": "Explore KRONVEX CLI v2.1",
+          "href": "/cli"
+        }
+      ],
+      "url": "https://kronvex.org/blog/inside-kronvex-12-skill-agent-suite"
+    },
     {
       "slug": "welcome-to-kronvex-open-ecosystem",
       "issueNumber": 1,
       "title": "Welcome to KRONVEX: Local-First AI & Open Infrastructure",
       "subtitle": "Why we built a 25-repository parent engineering organization around local execution, transparent interfaces, and zero-tracking software.",
-      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 zero-dependency agent skills, and zero-cost edge infrastructure.",
+      "excerpt": "Inside KRONVEX: how our open-source ecosystem unifies cross-platform apps, local WebGPU AI models, 12 agent skills, and zero-cost edge infrastructure.",
       "category": "company",
       "categoryLabel": "Company",
       "publishDate": "2026-12-22",
       "readingMinutes": 6,
       "author": {
         "name": "Khalid Naami",
-        "role": "Founder & Principal Architect, KRONVEX",
+        "role": "Founder & CEO, KRONVEX",
         "url": "https://khalidnaami.com"
       },
       "coverImage": "/kronvex-og.png",
@@ -225,7 +677,7 @@
       "issueNumber": 3,
       "title": "The Physics of Silicon & AI Compute: Memory Bandwidth",
       "subtitle": "Why moving weights across silicon wires—not raw matrix FLOPS—sets the speed limit of modern LLM inference.",
-      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second, how arithmetic intensity works, and why quantization accelerates edge GPUs.",
+      "excerpt": "Understand the hardware roofline behind AI inference: why HBM memory bandwidth governs tokens per second and why quantization accelerates edge GPUs.",
       "category": "science",
       "categoryLabel": "Science & Math",
       "publishDate": "2026-12-22",
